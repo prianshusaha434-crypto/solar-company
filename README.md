@@ -87,3 +87,16 @@ Sales users only see leads and customers assigned to their configured email. Adm
 - `GET /api/health` — API and configuration presence.
 
 All estimate figures are illustrative only. Final equipment, pricing, savings, and subsidy eligibility require a site inspection and verification of current programme rules.
+
+## Deploy on Vercel
+
+Import the GitHub repository in Vercel. `vercel.json` builds the React frontend and routes `/api/*` requests to the Express serverless function. Set these environment variables in Vercel before accepting real submissions:
+
+- `GOOGLE_SHEETS_SPREADSHEET_ID`
+- `GOOGLE_SHEETS_TAB`
+- `GOOGLE_SERVICE_ACCOUNT_JSON`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD_HASH`
+- `JWT_SECRET`
+
+The public site and API are served from the same Vercel domain. After deployment, check `/api/health`; `sheetsConfigured` and `crmAuthConfigured` indicate whether the corresponding server settings are present.

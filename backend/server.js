@@ -69,7 +69,13 @@ app.use("/api", rateLimit({
 }));
 
 app.get("/api/health", (_request, response) => {
-  response.json({ status: "ok", sheetsConfigured: isSheetsConfigured(), crmAuthConfigured: isAuthConfigured() });
+  response.set("Cache-Control", "no-store");
+  response.json({
+    status: "ok",
+    timestamp: new Date().toISOString(),
+    sheetsConfigured: isSheetsConfigured(),
+    crmAuthConfigured: isAuthConfigured()
+  });
 });
 
 const loginLimiter = rateLimit({
