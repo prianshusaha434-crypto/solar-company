@@ -260,12 +260,20 @@ app.use((error, _request, response, _next) => {
   return response.status(status).json({ error: status === 400 ? "Invalid JSON request body." : "An unexpected server error occurred." });
 });
 
-app.listen(port, () => {
-  console.log(`Solar Suryaghar API listening on http://localhost:${port}`);
-  if (!isSheetsConfigured()) {
-    console.warn("Google Sheets is not configured. Add server-side credentials before accepting real enquiries.");
-  }
-  if (process.env.DEFAULT_LEAD_ASSIGNEE && !isConfiguredEmployee(process.env.DEFAULT_LEAD_ASSIGNEE)) {
-    console.warn("DEFAULT_LEAD_ASSIGNEE must match an active account in the CRM user configuration.");
-  }
-});
+export { app };
+export default app;
+
+const isMainModule = process.argv[1]
+  && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMainModule) {
+  app.listen(port, () => {
+    console.log(`Solar Suryaghar API listening on http://localhost:${port}`);
+    if (!isSheetsConfigured()) {
+      console.warn("Google Sheets is not configured. Add server-side credentials before accepting real enquiries.");
+    }
+    if (process.env.DEFAULT_LEAD_ASSIGNEE && !isConfiguredEmployee(process.env.DEFAULT_LEAD_ASSIGNEE)) {
+      console.warn("DEFAULT_LEAD_ASSIGNEE must match an active account in the CRM user configuration.");
+    }
+  });
+}
