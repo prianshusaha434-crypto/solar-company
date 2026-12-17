@@ -1,0 +1,1132 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Solar Quotation Generator — Solar Suryaghar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#147D45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF4EC',
+        'on-primary-container': '#103B2A',
+        'deep-forest': '#103B2A',
+        'on-deep-forest': '#FFFFFF',
+        'solar-yellow': '#F5C542',
+        'on-solar-yellow': '#18251E',
+        'surface': '#F7F9F5',
+        'on-surface': '#18251E',
+        'on-surface-variant': '#647168',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAF4EC',
+        'surface-container-high': '#DAE6D9',
+        'outline': '#E1E8E1',
+        'outline-variant': '#C3C8C0',
+        'error': '#C63D3D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'success': '#16834A',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF4EC',
+        'on-success-container': '#103B2A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Announcement Bar -->
+  <div class="bg-deep-forest text-on-deep-forest py-2 px-4 text-center">
+    <p class="font-body text-body-sm" data-design-text-token="body-sm">
+      Make the switch to cleaner energy with Solar Suryaghar.
+    </p>
+  </div>
+
+  <!-- Global Sticky Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../home/Home.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#147D45"></rect>
+          <circle cx="18" cy="13" r="5" fill="#F5C542"></circle>
+          <path d="M8 25L13 19H23L28 25H8Z" fill="#FFFFFF"></path>
+          <path d="M13 19L15 25M23 19L21 25M10.5 22H25.5" stroke="#103B2A" stroke-width="1.2"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-deep-forest tracking-tight" data-design-text-token="title-lg">Solar Suryaghar</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+        <a href="../home/Home.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change">Home</a>
+        <a href="../home/Home.html#solutions" class="font-label text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change">Solar Solutions</a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change">About</a>
+        <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I need help with my solar quotation.&#39;)" aria-label="Chat on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.281.734-.172.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"></path>
+          </svg>
+        </button>
+
+        <a href="../get-quote/GetQuote.html" aria-current="page" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-solar-yellow text-on-solar-yellow font-label text-label-lg ring-2 ring-deep-forest/20">
+          <span>Get a Quote</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline bg-surface-container-lowest px-4 py-4">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+        <a href="../home/Home.html" class="px-3 py-2 rounded text-on-surface hover:bg-surface font-label text-label-lg">Home</a>
+        <a href="../home/Home.html#solutions" class="px-3 py-2 rounded text-on-surface hover:bg-surface font-label text-label-lg">Solar Solutions</a>
+        <a href="../home/Home.html#about" class="px-3 py-2 rounded text-on-surface hover:bg-surface font-label text-label-lg">About</a>
+        <a href="../contact/Contact.html" class="px-3 py-2 rounded text-on-surface hover:bg-surface font-label text-label-lg">Contact</a>
+        <a href="../get-quote/GetQuote.html" aria-current="page" class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded bg-solar-yellow text-on-solar-yellow font-label text-label-lg">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- SECTION 1 — QUOTATION HERO -->
+    <section class="bg-deep-forest text-on-deep-forest py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-solar-yellow text-on-solar-yellow font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+            Solar Consultation Assistant
+          </span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-lg text-on-deep-forest text-balance">
+            Get Your Solar Estimate in Minutes.
+          </h1>
+          <p class="font-body text-body-lg text-on-deep-forest/90 max-w-2xl text-pretty">
+            Answer a few simple questions to understand the solar solution that may suit your home or business.
+          </p>
+          <div class="flex flex-wrap items-center gap-6 pt-2 font-body text-body-sm text-on-deep-forest/85">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px]" aria-hidden="true">schedule</span>
+              Estimated completion time: ~2 minutes (editable)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px]" aria-hidden="true">lock</span>
+              Your details remain private &amp; used only for your solar consultation
+            </span>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcNekM7eylg5dYF-X2Sz4Cr2cG67ASM1DQ6Xx9JCN7BWR9KZhSHGCMPif7wTmWtbGANGdjioClz4J1r7RnyG09kPvvBjiik3djXBzhsVykLH21l5kNT0FZ3hj-y6PnkITLJJVhTN3JpYZq5WytJUuROgeCZGk44Fc17zIlSb5sIKBdMm8fjZO03-fel9QJy5VQLCuKnjU00nfatuAfrJQJQ8l7DvTJf41x_SQzNFVI0-ZmOH4JB8dzSB93E37kyw" alt="Modern Indian home with rooftop solar panels under morning sunlight" class="w-full h-56 sm:h-64 object-cover rounded-lg border border-on-deep-forest/20 shadow-md">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — MULTI-STEP QUOTATION WIZARD -->
+    <section class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Step Indicator & Progress Bar -->
+        <div class="bg-surface-container-lowest border border-outline rounded-md p-5 sm:p-6 mb-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <span id="wizard-step-label" class="font-label text-label-lg text-primary">Step 1 of 6 — Property Details</span>
+            <span id="wizard-percent-label" class="font-label text-label-md text-on-surface-variant tabular-nums">17% Complete</span>
+          </div>
+          <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+            <div id="wizard-progress-bar" class="h-full bg-primary rounded-full transition-all duration-surface-enter" style="width: 17%;"></div>
+          </div>
+          <div class="hidden md:grid grid-cols-6 gap-2 mt-4 pt-3 border-t border-outline text-center">
+            <span data-step-pill="1" class="font-label text-label-md text-primary">1. Property</span>
+            <span data-step-pill="2" class="font-label text-label-md text-on-surface-variant">2. Electricity</span>
+            <span data-step-pill="3" class="font-label text-label-md text-on-surface-variant">3. Rooftop</span>
+            <span data-step-pill="4" class="font-label text-label-md text-on-surface-variant">4. System</span>
+            <span data-step-pill="5" class="font-label text-label-md text-on-surface-variant">5. Your Details</span>
+            <span data-step-pill="6" class="font-label text-label-md text-on-surface-variant">6. Estimate</span>
+          </div>
+        </div>
+
+        <!-- STEP 1 — PROPERTY DETAILS -->
+        <div id="wizard-step-1" class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 shadow-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface">Tell Us About Your Property</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1 mb-6">
+            Select your property category, ownership, and location so we can tailor your preliminary estimate.
+          </p>
+
+          <div class="flex flex-col gap-6">
+            <div>
+              <span class="font-label text-label-md text-on-surface block mb-2.5">Property Type <span class="text-error">*</span></span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Property Type">
+                <button type="button" data-prop-type="Residential" class="prop-type-card p-4 rounded-md border-2 border-primary bg-primary-container text-left flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">home</span>
+                  <div>
+                    <span class="font-title text-title-md text-on-primary-container block">Residential</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Home / Villa</span>
+                  </div>
+                </button>
+                <button type="button" data-prop-type="Commercial" class="prop-type-card p-4 rounded-md border border-outline bg-surface-container-lowest text-left flex items-center gap-3 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">business</span>
+                  <div>
+                    <span class="font-title text-title-md text-on-surface block">Commercial</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Office / Shop</span>
+                  </div>
+                </button>
+                <button type="button" data-prop-type="Industrial" class="prop-type-card p-4 rounded-md border border-outline bg-surface-container-lowest text-left flex items-center gap-3 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">factory</span>
+                  <div>
+                    <span class="font-title text-title-md text-on-surface block">Industrial</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Factory / Warehouse</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Property Ownership <span class="text-error">*</span></span>
+                <select id="w-ownership" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Owned">Owned</option>
+                  <option value="Rented">Rented</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">State <span class="text-error">*</span></span>
+                <input id="w-state" type="text" value="West Bengal" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-state-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">District <span class="text-error">*</span></span>
+                <input id="w-district" type="text" placeholder="e.g. Hooghly" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-district-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Pincode <span class="text-error">*</span></span>
+                <input id="w-pincode" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 712405" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-pincode-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+            </div>
+
+            <div class="flex justify-end pt-4 border-t border-outline">
+              <button type="button" onclick="goStep(2)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span>Continue to Electricity Details</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 — ELECTRICITY CONSUMPTION -->
+        <div id="wizard-step-2" hidden class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 shadow-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface">Understand Your Electricity Usage</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1 mb-6">
+            Your monthly bill helps us estimate an appropriate rooftop solar system capacity.
+          </p>
+
+          <div class="flex flex-col gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Average Monthly Electricity Bill (₹) <span class="text-error">*</span></span>
+                <input id="w-bill" type="number" min="500" placeholder="e.g. 4500" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-bill-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Avg. Monthly Consumption (kWh) <span class="text-on-surface-variant font-normal">(Optional)</span></span>
+                <input id="w-kwh" type="number" min="0" placeholder="e.g. 520" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Electricity Connection <span class="text-error">*</span></span>
+                <select id="w-connection" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Domestic">Domestic</option>
+                  <option value="Commercial">Commercial</option>
+                  <option value="Industrial">Industrial</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Upload Electricity Bill <span class="text-on-surface-variant font-normal">(Optional)</span></span>
+                <input id="w-bill-file" type="file" accept=".pdf,.jpg,.jpeg,.png" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-md">
+              </label>
+            </div>
+
+            <div class="p-4 rounded-md bg-primary-container border border-outline flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0" aria-hidden="true">help_outline</span>
+              <p class="font-body text-body-sm text-on-primary-container">
+                <strong>Where to find your consumption:</strong> Check the &#34;Units Consumed (kWh)&#34; or &#34;Billed Units&#34; row on your monthly electricity bill summary. If you don&#39;t have it handy, your average monthly bill amount in ₹ is enough for this preliminary estimate.
+              </p>
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 pt-4 border-t border-outline">
+              <button type="button" onclick="goStep(1)" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Back</span>
+              </button>
+              <button type="button" onclick="goStep(3)" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest">
+                <span>Continue to Rooftop Details</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 — LOCATION AND ROOFTOP DETAILS -->
+        <div id="wizard-step-3" hidden class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 shadow-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface">Tell Us About Your Rooftop</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1 mb-6">
+            Share basic roof characteristics to help assess available space and mounting suitability.
+          </p>
+
+          <div class="flex flex-col gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Rooftop Type <span class="text-error">*</span></span>
+                <select id="w-roof-type" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="RCC / Concrete">RCC / Concrete</option>
+                  <option value="Metal Sheet">Metal Sheet</option>
+                  <option value="Tile Roof">Tile Roof</option>
+                  <option value="Ground Mount">Ground Mount</option>
+                  <option value="Other">Other</option>
+                  <option value="Not Sure">Not Sure</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Available Rooftop Area (sq. ft.) <span class="text-error">*</span></span>
+                <input id="w-area" type="number" min="50" placeholder="e.g. 500" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-area-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Building Height</span>
+                <select id="w-height" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Single Floor">Single Floor</option>
+                  <option value="Two Floors">Two Floors</option>
+                  <option value="Three Floors">Three Floors</option>
+                  <option value="More Than Three Floors">More Than Three Floors</option>
+                  <option value="Not Sure">Not Sure</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Roof Shading</span>
+                <select id="w-shading" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Mostly Sunlight">Mostly Sunlight</option>
+                  <option value="Partial Shade">Partial Shade</option>
+                  <option value="Heavy Shade">Heavy Shade</option>
+                  <option value="Not Sure">Not Sure</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5 sm:col-span-2">
+                <span class="font-label text-label-md text-on-surface">Upload Roof Photographs <span class="text-on-surface-variant font-normal">(Optional)</span></span>
+                <input id="w-roof-photos" type="file" accept="image/*" multiple class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-md">
+              </label>
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 pt-4 border-t border-outline">
+              <button type="button" onclick="goStep(2)" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Back</span>
+              </button>
+              <button type="button" onclick="goStep(4)" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest">
+                <span>Continue to Solar Preference</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 — SOLAR SYSTEM PREFERENCE -->
+        <div id="wizard-step-4" hidden class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 shadow-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface">Which Solar System Are You Interested In?</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1 mb-6">
+            Choose the configuration that best matches your power backup and grid requirements.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4" role="radiogroup" aria-label="Solar System Type">
+            <button type="button" data-sys-type="On-Grid Solar" class="sys-type-card p-5 rounded-md border-2 border-primary bg-primary-container text-left flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="w-11 h-11 rounded bg-surface-container-lowest text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">electric_bolt</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-primary-container">On-Grid Solar</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Connected to the electricity grid. Suitable for properties with reliable grid connectivity.</p>
+            </button>
+
+            <button type="button" data-sys-type="Off-Grid Solar" class="sys-type-card p-5 rounded-md border border-outline bg-surface-container-lowest text-left flex flex-col gap-3 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="w-11 h-11 rounded bg-surface-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">battery_charging_full</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">Off-Grid Solar</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Battery-based system. Suitable for backup and independent power requirements.</p>
+            </button>
+
+            <button type="button" data-sys-type="Hybrid Solar" class="sys-type-card p-5 rounded-md border border-outline bg-surface-container-lowest text-left flex flex-col gap-3 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="w-11 h-11 rounded bg-surface-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">solar_power</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">Hybrid Solar</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Combines grid connectivity and battery storage for selected power backup needs.</p>
+            </button>
+          </div>
+
+          <button type="button" data-sys-type="Not Sure / Need Guidance" class="sys-type-card w-full p-4 rounded-md border border-outline bg-surface text-left flex items-center justify-between hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-title text-title-md text-on-surface">Not Sure / Need Guidance from Solar Suryaghar</span>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 pt-6 mt-6 border-t border-outline">
+            <button type="button" onclick="goStep(3)" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Back</span>
+            </button>
+            <button type="button" onclick="goStep(5)" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest">
+              <span>Continue to Your Details</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5 — CUSTOMER INFORMATION -->
+        <div id="wizard-step-5" hidden class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 shadow-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface">Where Should We Send Your Solar Estimate?</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1 mb-6">
+            Enter your contact details to view your preliminary quotation dashboard and downloadable summary.
+          </p>
+
+          <div class="flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Full Name <span class="text-error">*</span></span>
+                <input id="w-name" type="text" placeholder="Enter your full name" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-name-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Mobile Number <span class="text-error">*</span></span>
+                <input id="w-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-mobile-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Email Address <span class="text-error">*</span></span>
+                <input id="w-email" type="email" inputmode="email" placeholder="you@domain.in" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-email-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">WhatsApp Number <span class="text-on-surface-variant font-normal">(Optional if different)</span></span>
+                <input id="w-whatsapp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-1.5 sm:col-span-2">
+                <span class="font-label text-label-md text-on-surface">Complete Property Address <span class="text-error">*</span></span>
+                <input id="w-address" type="text" placeholder="House / Building, Street, Village / Town" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span id="w-address-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Preferred Contact Method</span>
+                <select id="w-contact-method" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Phone">Phone</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Email">Email</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="pt-2 flex flex-col gap-2">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="w-consent" type="checkbox" class="mt-1 rounded border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface">I agree to be contacted regarding my solar quotation.</span>
+              </label>
+              <span id="w-consent-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">verified_user</span>
+                Your information is kept confidential and used strictly for solar consultation.
+              </p>
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 pt-4 border-t border-outline">
+              <button type="button" onclick="goStep(4)" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Back</span>
+              </button>
+              <button type="button" onclick="generateEstimate()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-solar-yellow text-on-solar-yellow font-label text-label-lg hover:opacity-95">
+                <span>Generate My Solar Estimate</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calculate</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6 — QUOTATION RESULT DASHBOARD -->
+        <div id="wizard-step-6" hidden class="flex flex-col gap-6">
+          <div class="bg-deep-forest text-on-deep-forest rounded-md p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-solar-yellow text-on-solar-yellow font-label text-label-md self-start">
+                DEMONSTRATION ESTIMATE — NOT A FINAL COMMERCIAL QUOTATION
+              </span>
+              <button type="button" onclick="goStep(1)" class="self-start sm:self-auto inline-flex items-center gap-1.5 font-label text-label-md text-solar-yellow hover:underline">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                Edit My Details
+              </button>
+            </div>
+            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-on-deep-forest">
+              Your Preliminary Solar Estimate
+            </h2>
+            <p id="res-subtitle" class="font-body text-body-md text-on-deep-forest/85 mt-1">
+              Prepared for your property using configurable demonstration assumptions.
+            </p>
+
+            <!-- 6 Key Information Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+              <div class="bg-on-deep-forest/10 rounded p-4">
+                <span class="font-body text-body-sm text-on-deep-forest/80">Recommended System Capacity</span>
+                <p id="res-kw" class="font-headline text-headline-lg text-solar-yellow tabular-nums mt-1">3.5 kW</p>
+              </div>
+              <div class="bg-on-deep-forest/10 rounded p-4">
+                <span class="font-body text-body-sm text-on-deep-forest/80">Estimated Project Cost (Illustrative)</span>
+                <p id="res-cost" class="font-headline text-headline-lg text-on-deep-forest tabular-nums mt-1">₹ 1,92,500</p>
+              </div>
+              <div class="bg-on-deep-forest/10 rounded p-4">
+                <span class="font-body text-body-sm text-on-deep-forest/80">Estimated Monthly Savings</span>
+                <p id="res-monthly-save" class="font-headline text-headline-lg text-solar-yellow tabular-nums mt-1">₹ 3,360</p>
+              </div>
+              <div class="bg-on-deep-forest/10 rounded p-4">
+                <span class="font-body text-body-sm text-on-deep-forest/80">Estimated Annual Savings</span>
+                <p id="res-annual-save" class="font-headline text-headline-lg text-on-deep-forest tabular-nums mt-1">₹ 40,320</p>
+              </div>
+              <div class="bg-on-deep-forest/10 rounded p-4">
+                <span class="font-body text-body-sm text-on-deep-forest/80">Est. Energy Generation</span>
+                <p id="res-gen" class="font-headline text-headline-lg text-on-deep-forest tabular-nums mt-1">420 kWh/month</p>
+              </div>
+              <div class="bg-on-deep-forest/10 rounded p-4">
+                <span class="font-body text-body-sm text-on-deep-forest/80">Estimated Payback Period</span>
+                <p id="res-payback" class="font-headline text-headline-lg text-solar-yellow tabular-nums mt-1">~4.8 Years</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Summary + Savings Visualization -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-on-surface border-b border-outline pb-3">System Summary</h3>
+              <dl class="grid grid-cols-2 gap-y-3 gap-x-4 font-body text-body-sm">
+                <dt class="text-on-surface-variant">Property Type</dt>
+                <dd id="sum-prop" class="font-semibold text-on-surface text-right">Residential</dd>
+                <dt class="text-on-surface-variant">Electricity Usage</dt>
+                <dd id="sum-bill" class="font-semibold text-on-surface text-right tabular-nums">₹ 4,000 / mo</dd>
+                <dt class="text-on-surface-variant">Rooftop Type</dt>
+                <dd id="sum-roof" class="font-semibold text-on-surface text-right">RCC / Concrete</dd>
+                <dt class="text-on-surface-variant">Selected Configuration</dt>
+                <dd id="sum-sys" class="font-semibold text-on-surface text-right">On-Grid Solar</dd>
+                <dt class="text-on-surface-variant">Location</dt>
+                <dd id="sum-loc" class="font-semibold text-on-surface text-right">Hooghly, West Bengal</dd>
+                <dt class="text-on-surface-variant">Recommended Capacity</dt>
+                <dd id="sum-kw" class="font-semibold text-primary text-right tabular-nums">3.5 kW</dd>
+              </dl>
+            </div>
+
+            <div class="lg:col-span-7 bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-col gap-5">
+              <h3 class="font-headline text-title-lg text-on-surface border-b border-outline pb-3">Illustrative Monthly Bill &amp; Savings Comparison</h3>
+              <div class="flex flex-col gap-4">
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1.5">
+                    <span class="text-on-surface-variant">Est. Monthly Bill Before Solar</span>
+                    <span id="viz-before" class="font-semibold text-on-surface tabular-nums">₹ 4,000</span>
+                  </div>
+                  <div class="w-full h-4 bg-surface-container rounded-full overflow-hidden">
+                    <div class="h-full bg-on-surface-variant/60 rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1.5">
+                    <span class="text-on-surface-variant">Est. Monthly Savings With Solar</span>
+                    <span id="viz-save" class="font-semibold text-primary tabular-nums">₹ 3,360</span>
+                  </div>
+                  <div class="w-full h-4 bg-surface-container rounded-full overflow-hidden">
+                    <div id="viz-save-bar" class="h-full bg-primary rounded-full" style="width: 84%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1.5">
+                    <span class="text-on-surface-variant">Est. Remaining Electricity Expense</span>
+                    <span id="viz-rem" class="font-semibold text-on-surface tabular-nums">₹ 640</span>
+                  </div>
+                  <div class="w-full h-4 bg-surface-container rounded-full overflow-hidden">
+                    <div id="viz-rem-bar" class="h-full bg-solar-yellow rounded-full" style="width: 16%;"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded bg-surface-container flex items-center justify-between">
+                <span class="font-label text-label-md text-on-primary-container">Estimated Annual Savings (Illustrative)</span>
+                <span id="viz-annual" class="font-headline text-title-lg text-primary tabular-nums">₹ 40,320 / year</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COST BREAKDOWN TABLE -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline rounded-md overflow-hidden">
+            <div class="px-6 py-4 border-b border-outline flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-on-surface">Illustrative Cost Breakdown</h3>
+              <span class="font-label text-label-md text-on-surface-variant">Demonstration Figures</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-6 py-3 font-label text-label-md text-on-primary-container">Component / Charge</th>
+                  <th scope="col" class="px-6 py-3 font-label text-label-md text-on-primary-container text-right">Illustrative Estimate (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="cost-breakdown-body" class="divide-y divide-outline font-body text-body-md">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SUBSIDY & DISCLAIMER -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-surface-container border border-outline rounded-md p-6">
+              <h3 class="font-headline text-title-lg text-deep-forest mb-2">Potential Government Subsidy</h3>
+              <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+                Eligible residential properties may qualify for applicable government rooftop solar subsidy schemes. Final subsidy eligibility, sanctioned capacity limits, and disbursement depend on current government rules, scheme conditions, and official portal verification.
+              </p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline rounded-md p-6">
+              <h3 class="font-headline text-title-lg text-on-surface mb-2">Important Estimate Disclaimer</h3>
+              <p class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+                Your solar quotation is preliminary and based on the information provided. Final system capacity, pricing, energy generation, savings, installation requirements and subsidy eligibility are subject to technical assessment, site inspection, applicable scheme rules and final approval by Solar Suryaghar.
+              </p>
+            </div>
+          </div>
+
+          <!-- RESULT ACTION BUTTONS -->
+          <div class="bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="bookSiteVisitFromQuote()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest">
+                <span>Book a Free Site Visit</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" onclick="openPdfModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-primary bg-surface-container-lowest text-primary font-label text-label-lg hover:bg-primary-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Download Quotation PDF</span>
+              </button>
+              <button type="button" onclick="shareOnWhatsApp()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-outline bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span>Send Quotation on WhatsApp</span>
+              </button>
+            </div>
+            <button type="button" onclick="goStep(1)" class="font-label text-label-lg text-primary hover:underline">
+              Edit My Details
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="bg-deep-forest text-on-deep-forest pt-14 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-on-deep-forest/15">
+        <div class="flex flex-col gap-4">
+          <a href="../home/Home.html" class="flex items-center gap-2.5">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="8" fill="#147D45"></rect>
+              <circle cx="18" cy="13" r="5" fill="#F5C542"></circle>
+              <path d="M8 25L13 19H23L28 25H8Z" fill="#FFFFFF"></path>
+            </svg>
+            <span class="font-headline text-title-lg text-on-deep-forest">Solar Suryaghar</span>
+          </a>
+          <p class="font-body text-body-sm text-on-deep-forest/80 leading-relaxed">
+            Delivering trustworthy residential, commercial, and industrial rooftop solar solutions across Hooghly and West Bengal to power a cleaner, more sustainable energy future.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-solar-yellow">Quick Links</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-deep-forest/85">
+            <li><a href="../home/Home.html" class="hover:text-solar-yellow transition-colors">Home</a></li>
+            <li><a href="../home/Home.html#solutions" class="hover:text-solar-yellow transition-colors">Solar Solutions</a></li>
+            <li><a href="../home/Home.html#about" class="hover:text-solar-yellow transition-colors">About</a></li>
+            <li><a href="../contact/Contact.html" class="hover:text-solar-yellow transition-colors">Contact</a></li>
+            <li><a href="../get-quote/GetQuote.html" class="hover:text-solar-yellow transition-colors">Get a Quote</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-solar-yellow">Our Solutions</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-deep-forest/85">
+            <li><a href="../get-quote/GetQuote.html?type=residential" class="hover:text-solar-yellow transition-colors">Residential Solar</a></li>
+            <li><a href="../get-quote/GetQuote.html?type=commercial" class="hover:text-solar-yellow transition-colors">Commercial Solar</a></li>
+            <li><a href="../get-quote/GetQuote.html?type=industrial" class="hover:text-solar-yellow transition-colors">Industrial Solar</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-solar-yellow">Contact Information</h3>
+          <ul class="flex flex-col gap-2.5 font-body text-body-sm text-on-deep-forest/85">
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px] mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+              <span>Gazipur, Malia, Haripal, Hooghly – 712405, West Bengal, India.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px] shrink-0" aria-hidden="true">call</span>
+              <span>[Editable Phone Placeholder]</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px] shrink-0" aria-hidden="true">mail</span>
+              <span>[Editable Email Placeholder]</span>
+            </li>
+            <li>
+              <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I would like to connect on WhatsApp.&#39;)" class="inline-flex items-center gap-2 text-solar-yellow hover:underline font-medium">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span>WhatsApp (Configurable Link)</span>
+              </button>
+            </li>
+          </ul>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#facebook-placeholder" onclick="event.preventDefault(); openInfoModal(&#39;Social Link Placeholder&#39;, &#39;Facebook profile URL will be linked here when published.&#39;);" aria-label="Facebook (Placeholder)" class="px-2.5 py-1 rounded bg-on-deep-forest/10 hover:bg-on-deep-forest/20 font-label text-label-md">Facebook</a>
+            <a href="#instagram-placeholder" onclick="event.preventDefault(); openInfoModal(&#39;Social Link Placeholder&#39;, &#39;Instagram profile URL will be linked here when published.&#39;);" aria-label="Instagram (Placeholder)" class="px-2.5 py-1 rounded bg-on-deep-forest/10 hover:bg-on-deep-forest/20 font-label text-label-md">Instagram</a>
+            <a href="#linkedin-placeholder" onclick="event.preventDefault(); openInfoModal(&#39;Social Link Placeholder&#39;, &#39;LinkedIn profile URL will be linked here when published.&#39;);" aria-label="LinkedIn (Placeholder)" class="px-2.5 py-1 rounded bg-on-deep-forest/10 hover:bg-on-deep-forest/20 font-label text-label-md">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-deep-forest/75">
+        <p>© 2026 Solar Suryaghar. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <button type="button" onclick="openInfoModal(&#39;Privacy Policy (Placeholder)&#39;, &#39;Solar Suryaghar Privacy Policy content will be placed here prior to production launch.&#39;)" class="hover:text-solar-yellow transition-colors">Privacy Policy</button>
+          <button type="button" onclick="openInfoModal(&#39;Terms &amp; Conditions (Placeholder)&#39;, &#39;Solar Suryaghar Terms and Conditions content will be placed here prior to production launch.&#39;)" class="hover:text-solar-yellow transition-colors">Terms and Conditions</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I need help with my solar quotation.&#39;)" aria-label="Chat with Solar Suryaghar on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3 rounded-full bg-primary text-on-primary shadow-lg border border-on-primary/20 hover:bg-deep-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-yellow transition-colors duration-state-change">
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.281.734-.172.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"></path>
+    </svg>
+    <span class="hidden sm:inline font-label text-label-lg">Chat with us</span>
+  </button>
+
+  <!-- Downloadable PDF Preview Modal -->
+  <div id="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-deep-forest/60">
+    <div class="w-full max-w-2xl bg-surface-container-lowest border border-outline rounded-lg shadow-xl overflow-hidden max-h-[921px] flex flex-col" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="bg-deep-forest text-on-deep-forest px-6 py-4 flex items-center justify-between">
+        <h3 id="pdf-modal-title" class="font-headline text-title-lg">Preliminary Quotation Document Preview</h3>
+        <button type="button" onclick="closePdfModal()" aria-label="Close PDF preview" class="w-8 h-8 rounded-full hover:bg-on-deep-forest/15 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto flex flex-col gap-5">
+        <div class="flex items-start justify-between border-b border-outline pb-4">
+          <div>
+            <p class="font-headline text-headline-md text-deep-forest">Solar Suryaghar</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Gazipur, Malia, Haripal, Hooghly – 712405, West Bengal</p>
+          </div>
+          <div class="text-right font-body text-body-sm text-on-surface-variant">
+            <p>Date: [Placeholder Date]</p>
+            <p>Ref: SS-DEMO-QUOTE</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 bg-surface p-4 rounded border border-outline font-body text-body-sm">
+          <div>
+            <span class="text-on-surface-variant block">Prepared For:</span>
+            <strong id="pdf-cust-name" class="text-on-surface">Customer Name</strong>
+            <p id="pdf-cust-addr" class="text-on-surface-variant">Address</p>
+          </div>
+          <div class="text-right">
+            <span class="text-on-surface-variant block">Recommended Capacity:</span>
+            <strong id="pdf-kw" class="text-primary text-title-md tabular-nums">3.5 kW</strong>
+            <p id="pdf-sys" class="text-on-surface-variant">On-Grid Solar</p>
+          </div>
+        </div>
+        <div id="pdf-table-slot" class="border border-outline rounded overflow-hidden"></div>
+        <p class="font-body text-body-sm text-on-surface-variant bg-error-container/50 p-3 rounded border border-error/20">
+          <strong>DEMONSTRATION ESTIMATE:</strong> Not a final commercial quotation. Final pricing, sizing, and subsidy eligibility require technical site inspection by Solar Suryaghar.
+        </p>
+      </div>
+      <div class="px-6 py-4 bg-surface border-t border-outline flex items-center justify-between">
+        <span class="font-body text-body-sm text-on-surface-variant">Prototype PDF preview</span>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="closePdfModal()" class="px-4 py-2 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface-container-lowest">Close</button>
+          <button type="button" onclick="closePdfModal(); openInfoModal(&#39;Prototype PDF Action&#39;, &#39;In production, this generates and downloads your formatted Solar Suryaghar PDF quotation.&#39;);" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest">Confirm Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Conversation Mockup Modal -->
+  <div id="whatsapp-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-deep-forest/60">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline rounded-lg shadow-xl overflow-hidden">
+      <div class="bg-deep-forest text-on-deep-forest px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center font-headline text-title-md">SS</div>
+          <div>
+            <h3 id="wa-modal-title" class="font-title text-title-md">Solar Suryaghar</h3>
+            <p class="font-body text-body-sm text-on-deep-forest/80">Hooghly, West Bengal • Prototype Mockup</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeWhatsAppModal()" aria-label="Close WhatsApp mockup" class="w-8 h-8 rounded-full hover:bg-on-deep-forest/15 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 bg-surface flex flex-col gap-3 max-h-80 overflow-y-auto">
+        <div class="self-start max-w-[85%] bg-surface-container-lowest border border-outline rounded-md p-3 shadow-sm">
+          <p class="font-body text-body-sm text-on-surface">Namaste! Here is your Solar Suryaghar demonstration quote draft ready to share.</p>
+          <span class="block text-right font-label text-label-sm text-on-surface-variant mt-1">Solar Team</span>
+        </div>
+        <div class="self-end max-w-[85%] bg-primary-container border border-primary/20 rounded-md p-3">
+          <p id="wa-draft-msg" class="font-body text-body-sm text-on-primary-container whitespace-pre-line">Hello Solar Suryaghar, I need help with my solar quotation.</p>
+          <span class="block text-right font-label text-label-sm text-on-surface-variant mt-1">Draft Message</span>
+        </div>
+      </div>
+      <div class="p-4 bg-surface-container-lowest border-t border-outline flex flex-col gap-3">
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Prototype preview: No live WhatsApp API is connected or message sent.
+        </p>
+        <div class="flex items-center justify-end">
+          <button type="button" onclick="closeWhatsAppModal()" class="px-4 py-2 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-deep-forest/60">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline rounded-lg shadow-xl p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="info-modal-title" class="font-headline text-title-lg text-on-surface">Notice</h3>
+        <button type="button" onclick="closeInfoModal()" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="info-modal-body" class="font-body text-body-md text-on-surface-variant"></p>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeInfoModal()" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileNavDrawer.hidden;
+      mobileNavDrawer.hidden = !isHidden;
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    // Wizard State
+    const state = {
+      step: 1,
+      propertyType: 'Residential',
+      systemType: 'On-Grid Solar',
+      estimate: {}
+    };
+
+    // Preselect property type from URL ?type=residential|commercial|industrial
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramType = (urlParams.get('type') || '').toLowerCase();
+    if (paramType === 'commercial') selectPropType('Commercial');
+    else if (paramType === 'industrial') selectPropType('Industrial');
+
+    function selectPropType(val) {
+      state.propertyType = val;
+      document.querySelectorAll('.prop-type-card').forEach(btn => {
+        const active = btn.dataset.propType === val;
+        btn.className = active
+          ? 'prop-type-card p-4 rounded-md border-2 border-primary bg-primary-container text-left flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+          : 'prop-type-card p-4 rounded-md border border-outline bg-surface-container-lowest text-left flex items-center gap-3 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+      });
+    }
+    document.querySelectorAll('.prop-type-card').forEach(btn => {
+      btn.addEventListener('click', () => selectPropType(btn.dataset.propType));
+    });
+
+    function selectSysType(val) {
+      state.systemType = val;
+      document.querySelectorAll('.sys-type-card').forEach(btn => {
+        const active = btn.dataset.sysType === val;
+        if (btn.classList.contains('w-full')) {
+          btn.className = active
+            ? 'sys-type-card w-full p-4 rounded-md border-2 border-primary bg-primary-container text-left flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+            : 'sys-type-card w-full p-4 rounded-md border border-outline bg-surface text-left flex items-center justify-between hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        } else {
+          btn.className = active
+            ? 'sys-type-card p-5 rounded-md border-2 border-primary bg-primary-container text-left flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+            : 'sys-type-card p-5 rounded-md border border-outline bg-surface-container-lowest text-left flex flex-col gap-3 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        }
+      });
+    }
+    document.querySelectorAll('.sys-type-card').forEach(btn => {
+      btn.addEventListener('click', () => selectSysType(btn.dataset.sysType));
+    });
+
+    const stepTitles = {
+      1: 'Step 1 of 6 — Property Details',
+      2: 'Step 2 of 6 — Electricity Consumption',
+      3: 'Step 3 of 6 — Location & Rooftop Details',
+      4: 'Step 4 of 6 — Solar System Preference',
+      5: 'Step 5 of 6 — Customer Information',
+      6: 'Step 6 of 6 — Preliminary Solar Estimate'
+    };
+
+    function validateStep(current) {
+      const setErr = (id, msg) => {
+        const el = document.getElementById(id);
+        if (msg) { el.textContent = msg; el.hidden = false; return false; }
+        el.hidden = true; return true;
+      };
+      if (current === 1) {
+        let ok = true;
+        ok = setErr('w-state-err', document.getElementById('w-state').value.trim().length >= 2 ? '' : 'Enter your state.') && ok;
+        ok = setErr('w-district-err', document.getElementById('w-district').value.trim().length >= 2 ? '' : 'Enter your district.') && ok;
+        ok = setErr('w-pincode-err', /^\d{6}$/.test(document.getElementById('w-pincode').value.trim()) ? '' : 'Enter a 6-digit pincode.') && ok;
+        return ok;
+      }
+      if (current === 2) {
+        return setErr('w-bill-err', Number(document.getElementById('w-bill').value) >= 500 ? '' : 'Enter average monthly bill (min ₹500).');
+      }
+      if (current === 3) {
+        return setErr('w-area-err', Number(document.getElementById('w-area').value) >= 50 ? '' : 'Enter available rooftop area in sq. ft. (min 50).');
+      }
+      if (current === 5) {
+        let ok = true;
+        ok = setErr('w-name-err', document.getElementById('w-name').value.trim().length >= 2 ? '' : 'Enter your full name.') && ok;
+        ok = setErr('w-mobile-err', /^[6-9]\d{9}$/.test(document.getElementById('w-mobile').value.trim()) ? '' : 'Enter a valid 10-digit mobile number.') && ok;
+        ok = setErr('w-email-err', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('w-email').value.trim()) ? '' : 'Enter a valid email address.') && ok;
+        ok = setErr('w-address-err', document.getElementById('w-address').value.trim().length >= 4 ? '' : 'Enter your property address.') && ok;
+        ok = setErr('w-consent-err', document.getElementById('w-consent').checked ? '' : 'Please agree to be contacted regarding your solar quotation.') && ok;
+        return ok;
+      }
+      return true;
+    }
+
+    function goStep(target) {
+      if (target > state.step && !validateStep(state.step)) return;
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('wizard-step-' + i).hidden = (i !== target);
+      }
+      state.step = target;
+      const pct = Math.round((target / 6) * 100);
+      document.getElementById('wizard-step-label').textContent = stepTitles[target];
+      document.getElementById('wizard-percent-label').textContent = pct + '% Complete';
+      document.getElementById('wizard-progress-bar').style.width = pct + '%';
+
+      document.querySelectorAll('[data-step-pill]').forEach(pill => {
+        const s = Number(pill.dataset.stepPill);
+        pill.className = s <= target
+          ? 'font-label text-label-md text-primary font-semibold'
+          : 'font-label text-label-md text-on-surface-variant';
+      });
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function generateEstimate() {
+      if (!validateStep(5)) return;
+
+      const bill = Math.max(500, Number(document.getElementById('w-bill').value) || 4000);
+      const area = Math.max(80, Number(document.getElementById('w-area').value) || 400);
+      const tariff = state.propertyType === 'Commercial' ? 9.0 : state.propertyType === 'Industrial' ? 8.5 : 8.0;
+      const rawKw = Math.min(bill / (tariff * 120), area / 90);
+      const kw = Math.max(1, Math.round(rawKw * 2) / 2);
+
+      // Configurable demonstration cost components
+      const costPerKw = state.systemType === 'Off-Grid Solar' ? 68000 : state.systemType === 'Hybrid Solar' ? 75000 : 55000;
+      const totalCost = Math.round(kw * costPerKw);
+      const panelsCost = Math.round(totalCost * 0.54);
+      const inverterCost = Math.round(totalCost * 0.18);
+      const structureCost = Math.round(totalCost * 0.10);
+      const electricalCost = Math.round(totalCost * 0.08);
+      const installCost = Math.round(totalCost * 0.07);
+      const otherCost = totalCost - (panelsCost + inverterCost + structureCost + electricalCost + installCost);
+
+      const monthlyGen = Math.round(kw * 120);
+      const monthlySave = Math.min(bill, Math.round(monthlyGen * tariff * 0.85));
+      const annualSave = monthlySave * 12;
+      const remainingBill = Math.max(0, bill - monthlySave);
+      const payback = (totalCost / annualSave).toFixed(1);
+
+      state.estimate = { kw, totalCost, monthlySave, annualSave, monthlyGen, payback, bill, remainingBill };
+
+      document.getElementById('res-kw').textContent = kw + ' kW';
+      document.getElementById('res-cost').textContent = '₹ ' + totalCost.toLocaleString('en-IN');
+      document.getElementById('res-monthly-save').textContent = '₹ ' + monthlySave.toLocaleString('en-IN');
+      document.getElementById('res-annual-save').textContent = '₹ ' + annualSave.toLocaleString('en-IN');
+      document.getElementById('res-gen').textContent = monthlyGen.toLocaleString('en-IN') + ' kWh/month';
+      document.getElementById('res-payback').textContent = '~' + payback + ' Years';
+
+      document.getElementById('sum-prop').textContent = state.propertyType;
+      document.getElementById('sum-bill').textContent = '₹ ' + bill.toLocaleString('en-IN') + ' / mo';
+      document.getElementById('sum-roof').textContent = document.getElementById('w-roof-type').value;
+      document.getElementById('sum-sys').textContent = state.systemType;
+      document.getElementById('sum-loc').textContent = document.getElementById('w-district').value.trim() + ', ' + document.getElementById('w-state').value.trim();
+      document.getElementById('sum-kw').textContent = kw + ' kW';
+
+      document.getElementById('viz-before').textContent = '₹ ' + bill.toLocaleString('en-IN');
+      document.getElementById('viz-save').textContent = '₹ ' + monthlySave.toLocaleString('en-IN');
+      document.getElementById('viz-rem').textContent = '₹ ' + remainingBill.toLocaleString('en-IN');
+      document.getElementById('viz-annual').textContent = '₹ ' + annualSave.toLocaleString('en-IN') + ' / year';
+      const savePct = Math.round((monthlySave / bill) * 100);
+      document.getElementById('viz-save-bar').style.width = savePct + '%';
+      document.getElementById('viz-rem-bar').style.width = (100 - savePct) + '%';
+
+      const rows = [
+        ['Solar Panels (Illustrative)', panelsCost],
+        ['Solar Inverter / System Unit', inverterCost],
+        ['Mounting Structure', structureCost],
+        ['Electrical & Safety Components', electricalCost],
+        ['Installation & Commissioning', installCost],
+        ['Other Applicable Charges', otherCost]
+      ];
+      const tbody = document.getElementById('cost-breakdown-body');
+      tbody.innerHTML = rows.map(([label, val]) => `
+        <tr>
+          <td class="px-6 py-3.5 text-on-surface">${label}</td>
+          <td class="px-6 py-3.5 text-on-surface text-right tabular-nums">₹ ${val.toLocaleString('en-IN')}</td>
+        </tr>
+      `).join('') + `
+        <tr class="bg-surface-container/50 font-semibold">
+          <td class="px-6 py-4 text-deep-forest">Estimated Total (Illustrative)</td>
+          <td class="px-6 py-4 text-deep-forest text-right tabular-nums">₹ ${totalCost.toLocaleString('en-IN')}</td>
+        </tr>
+      `;
+
+      goStep(6);
+    }
+
+    function bookSiteVisitFromQuote() {
+      const q = new URLSearchParams({
+        name: document.getElementById('w-name').value.trim(),
+        mobile: document.getElementById('w-mobile').value.trim(),
+        email: document.getElementById('w-email').value.trim(),
+        address: document.getElementById('w-address').value.trim(),
+        pincode: document.getElementById('w-pincode').value.trim(),
+        district: document.getElementById('w-district').value.trim(),
+        bill: document.getElementById('w-bill').value.trim(),
+        area: document.getElementById('w-area').value.trim(),
+        type: state.propertyType.toLowerCase()
+      });
+      window.location.href = '../contact/Contact.html?' + q.toString();
+    }
+
+    function openPdfModal() {
+      document.getElementById('pdf-cust-name').textContent = document.getElementById('w-name').value.trim() || 'Valued Customer';
+      document.getElementById('pdf-cust-addr').textContent = document.getElementById('w-address').value.trim() + ', ' + document.getElementById('w-district').value.trim();
+      document.getElementById('pdf-kw').textContent = (state.estimate.kw || 3.5) + ' kW';
+      document.getElementById('pdf-sys').textContent = state.systemType + ' • ' + state.propertyType;
+      document.getElementById('pdf-table-slot').innerHTML = document.querySelector('#wizard-step-6 table').outerHTML;
+      document.getElementById('pdf-modal').hidden = false;
+    }
+    function closePdfModal() {
+      document.getElementById('pdf-modal').hidden = true;
+    }
+
+    function shareOnWhatsApp() {
+      const msg = `Hello Solar Suryaghar, I generated a demonstration estimate:\n- Property: ${state.propertyType}\n- Recommended Capacity: ${state.estimate.kw} kW\n- Configuration: ${state.systemType}\n- Est. Cost (Illustrative): ₹ ${(state.estimate.totalCost || 0).toLocaleString('en-IN')}\nI would like to discuss a site visit.`;
+      openWhatsAppModal(msg);
+    }
+
+    function openWhatsAppModal(msg) {
+      if (msg) document.getElementById('wa-draft-msg').textContent = msg;
+      document.getElementById('whatsapp-modal').hidden = false;
+    }
+    function closeWhatsAppModal() {
+      document.getElementById('whatsapp-modal').hidden = true;
+    }
+    function openInfoModal(title, body) {
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').textContent = body;
+      document.getElementById('info-modal').hidden = false;
+    }
+    function closeInfoModal() {
+      document.getElementById('info-modal').hidden = true;
+    }
+  </script>
+
+
+</body></html>

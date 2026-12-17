@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Site Visit Booking — Solar Suryaghar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#147D45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF4EC',
+        'on-primary-container': '#103B2A',
+        'deep-forest': '#103B2A',
+        'on-deep-forest': '#FFFFFF',
+        'solar-yellow': '#F5C542',
+        'on-solar-yellow': '#18251E',
+        'surface': '#F7F9F5',
+        'on-surface': '#18251E',
+        'on-surface-variant': '#647168',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAF4EC',
+        'surface-container-high': '#DAE6D9',
+        'outline': '#E1E8E1',
+        'outline-variant': '#C3C8C0',
+        'error': '#C63D3D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'success': '#16834A',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF4EC',
+        'on-success-container': '#103B2A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Announcement Bar -->
+  <div class="bg-deep-forest text-on-deep-forest py-2 px-4 text-center">
+    <p class="font-body text-body-sm" data-design-text-token="body-sm">
+      Make the switch to cleaner energy with Solar Suryaghar.
+    </p>
+  </div>
+
+  <!-- Global Sticky Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../home/Home.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#147D45"></rect>
+          <circle cx="18" cy="13" r="5" fill="#F5C542"></circle>
+          <path d="M8 25L13 19H23L28 25H8Z" fill="#FFFFFF"></path>
+          <path d="M13 19L15 25M23 19L21 25M10.5 22H25.5" stroke="#103B2A" stroke-width="1.2"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-deep-forest tracking-tight" data-design-text-token="title-lg">Solar Suryaghar</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+        <a href="../home/Home.html" class="font-label text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change">Home</a>
+        <a href="../home/Home.html#solutions" class="font-label text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change">Solar Solutions</a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface hover:text-primary py-1 transition-colors duration-state-change">About</a>
+        <a href="../contact/Contact.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I would like to book a site visit.&#39;)" aria-label="Chat on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.281.734-.172.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"></path>
+          </svg>
+        </button>
+
+        <a href="../get-quote/GetQuote.html" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-solar-yellow text-on-solar-yellow font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest transition-opacity duration-state-change">
+          <span>Get a Quote</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline bg-surface-container-lowest px-4 py-4">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+        <a href="../home/Home.html" class="px-3 py-2 rounded text-on-surface hover:bg-surface font-label text-label-lg">Home</a>
+        <a href="../home/Home.html#solutions" class="px-3 py-2 rounded text-on-surface hover:bg-surface font-label text-label-lg">Solar Solutions</a>
+        <a href="../home/Home.html#about" class="px-3 py-2 rounded text-on-surface hover:bg-surface font-label text-label-lg">About</a>
+        <a href="../contact/Contact.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">Contact</a>
+        <a href="../get-quote/GetQuote.html" class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded bg-solar-yellow text-on-solar-yellow font-label text-label-lg">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- SECTION 1 — PAGE HERO -->
+    <section class="relative bg-deep-forest text-on-deep-forest overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8DqKJuYZaeMPPIkr2vJW5dm6oA-E-Zs1KAvppOgO4xJJT4VonxFqpsPiGXYdHMUx2Nk5ltHijB33_xAZevyOlYFaUyIORpQqKjQ0d09mGhdvfjSLuB3etpQ-K815g50_8n3k05j5LRni6CFFXfnh-kPGRsVOfP3aeptaWCtIRkSgPVtoVZ3vsLqp6RmpNDmLnNKUubN8m4BstigvOmFTI2CvX8eqiraOo3BOPf9Z_s53xQVPCjupdq1rnrV-s4RA" alt="Rooftop solar panel installation on an Indian building" class="w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-r from-deep-forest/95 via-deep-forest/85 to-deep-forest/55"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <nav aria-label="Breadcrumb" class="mb-4 font-label text-label-md text-on-deep-forest/80 flex items-center gap-2">
+          <a href="../home/Home.html" class="hover:text-solar-yellow">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-solar-yellow">Contact</span>
+        </nav>
+
+        <div class="max-w-2xl flex flex-col gap-4">
+          <h1 class="font-display text-display-md-mobile lg:text-display-lg text-on-deep-forest text-balance">
+            Let&#39;s Find the Right Solar Solution for You.
+          </h1>
+          <p class="font-body text-body-lg text-on-deep-forest/90 text-pretty">
+            Tell us a little about your property and electricity requirements. Our team will help you take the next step towards rooftop solar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — TWO-COLUMN ENQUIRY LAYOUT -->
+    <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- LEFT COLUMN: ENQUIRY FORM -->
+        <div class="lg:col-span-7 bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 shadow-sm">
+          <div id="contact-form-container">
+            <div class="mb-8 border-b border-outline pb-5">
+              <h2 class="font-headline text-headline-lg text-on-surface">Book Your Solar Consultation</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">
+                Complete the form below to request a callback or schedule a rooftop site visit.
+              </p>
+            </div>
+
+            <form id="contact-enquiry-form" novalidate class="flex flex-col gap-8">
+              <!-- GROUP A — PERSONAL INFORMATION -->
+              <fieldset class="flex flex-col gap-4">
+                <legend class="font-headline text-title-lg text-deep-forest mb-2">Personal Information</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5 sm:col-span-2">
+                    <span class="font-label text-label-md text-on-surface">Full Name <span class="text-error">*</span></span>
+                    <input id="c-name" type="text" required placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-name-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Mobile Number <span class="text-error">*</span></span>
+                    <input id="c-mobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-mobile-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Email Address <span class="text-error">*</span></span>
+                    <input id="c-email" type="email" inputmode="email" required placeholder="you@domain.in" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-email-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- GROUP B — PROPERTY INFORMATION -->
+              <fieldset class="flex flex-col gap-4 pt-6 border-t border-outline">
+                <legend class="font-headline text-title-lg text-deep-forest mb-2">Property Information</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Customer Type <span class="text-error">*</span></span>
+                    <select id="c-cust-type" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                      <option value="Residential">Residential</option>
+                      <option value="Commercial">Commercial</option>
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Pincode <span class="text-error">*</span></span>
+                    <input id="c-pincode" type="text" inputmode="numeric" maxlength="6" required placeholder="e.g. 712405" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-pincode-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5 sm:col-span-2">
+                    <span class="font-label text-label-md text-on-surface">Property Address <span class="text-error">*</span></span>
+                    <input id="c-address" type="text" required placeholder="House / Building, Street, Locality" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-address-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">City / District <span class="text-error">*</span></span>
+                    <input id="c-district" type="text" required placeholder="e.g. Hooghly" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-district-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">State <span class="text-error">*</span></span>
+                    <input id="c-state" type="text" required value="West Bengal" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-state-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- GROUP C — ELECTRICITY INFORMATION -->
+              <fieldset class="flex flex-col gap-4 pt-6 border-t border-outline">
+                <legend class="font-headline text-title-lg text-deep-forest mb-2">Electricity Information</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Average Monthly Electricity Bill (₹) <span class="text-error">*</span></span>
+                    <input id="c-bill" type="number" min="500" required placeholder="e.g. 4000" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-bill-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Avg. Monthly Consumption (kWh) <span class="text-on-surface-variant font-normal">(Optional)</span></span>
+                    <input id="c-kwh" type="number" min="0" placeholder="e.g. 480" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- GROUP D — ROOFTOP INFORMATION -->
+              <fieldset class="flex flex-col gap-4 pt-6 border-t border-outline">
+                <legend class="font-headline text-title-lg text-deep-forest mb-2">Rooftop Information</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Roof Type <span class="text-error">*</span></span>
+                    <select id="c-roof-type" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                      <option value="Concrete / RCC">Concrete / RCC</option>
+                      <option value="Metal Sheet">Metal Sheet</option>
+                      <option value="Tile Roof">Tile Roof</option>
+                      <option value="Other">Other</option>
+                      <option value="Not Sure">Not Sure</option>
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Available Rooftop Area (sq. ft.) <span class="text-on-surface-variant font-normal">(Optional)</span></span>
+                    <input id="c-area" type="number" min="0" placeholder="e.g. 450" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- GROUP E — SITE VISIT PREFERENCE -->
+              <fieldset class="flex flex-col gap-4 pt-6 border-t border-outline">
+                <legend class="font-headline text-title-lg text-deep-forest mb-2">Site Visit Preference</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Preferred Site Visit Date <span class="text-error">*</span></span>
+                    <input id="c-date" type="date" required class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <span id="c-date-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Preferred Contact Time <span class="text-on-surface-variant font-normal">(Optional)</span></span>
+                    <select id="c-time" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                      <option value="Morning (9 AM - 12 PM)">Morning (9 AM – 12 PM)</option>
+                      <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                      <option value="Evening (4 PM - 7 PM)">Evening (4 PM – 7 PM)</option>
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5 sm:col-span-2">
+                    <span class="font-label text-label-md text-on-surface">Additional Requirements / Message <span class="text-on-surface-variant font-normal">(Optional)</span></span>
+                    <textarea id="c-msg" rows="3" placeholder="Share any specific questions, roof access notes, or power backup preferences" class="w-full rounded border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- CONSENT -->
+              <div class="pt-4 border-t border-outline flex flex-col gap-2">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="c-consent" type="checkbox" class="mt-1 rounded border-outline text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface">
+                    I agree to be contacted by Solar Suryaghar regarding my enquiry.
+                    <button type="button" onclick="openInfoModal(&#39;Privacy Policy (Placeholder)&#39;, &#39;Solar Suryaghar Privacy Policy content will be placed here prior to production launch.&#39;)" class="text-primary underline font-medium ml-1">View Privacy Policy</button>
+                  </span>
+                </label>
+                <span id="c-consent-err" role="alert" hidden class="font-body text-body-sm text-error"></span>
+              </div>
+
+              <!-- Error Banner -->
+              <div id="c-error-banner" role="alert" hidden class="p-4 rounded bg-error-container border border-error/30 flex items-center gap-3 text-on-error-container">
+                <span class="material-symbols-outlined text-error text-[20px]" aria-hidden="true">error</span>
+                <p class="font-body text-body-sm">Please review and fix the highlighted fields before submitting.</p>
+              </div>
+
+              <!-- Submit Button -->
+              <div>
+                <button id="c-submit-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                  <span id="c-btn-text">Submit Enquiry &amp; Book Consultation</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Confirmation Panel -->
+          <div id="contact-success-panel" hidden class="py-8 flex flex-col items-center text-center gap-5">
+            <div class="w-16 h-16 rounded-full bg-success-container text-success flex items-center justify-center">
+              <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-deep-forest">Your enquiry has been submitted successfully.</h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-lg">
+              Thank you for choosing Solar Suryaghar. Our team will contact you to discuss your solar requirements and site visit.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+              <a href="../home/Home.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest">
+                Back to Homepage
+              </a>
+              <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I just submitted my site visit enquiry.&#39;)" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-primary bg-surface-container-lowest text-primary font-label text-label-lg hover:bg-primary-container">
+                Contact Us on WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: CONTACT INFORMATION -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="rounded-md overflow-hidden border border-outline shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqhxGY3FrHBDl_izV8AxRV1F3g8BvnVMNyhpUxg3MxnJClzLeyozzEXpgQtNg_-6oCWtS6djcDF8ja6Hqasa4jEwcnxxe_PrxrSGW0apOkdOc552ZH7atUyIQ5lOtj-pz2N0nLKxtqwesKSmeqrkmyKT7STtx6DbuAoNuQvDdrFfzES6H8SLZu0tVbMSNcxk1ZSvffEMOqlSuvTPjbqcTYCBLHnsRin5o3TXScRVLWNFJIMr0S8akWylZXunqtY-_Z" alt="Solar Suryaghar installation team inspecting rooftop panels" class="w-full aspect-[4/3] object-cover">
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-7 flex flex-col gap-5">
+            <div>
+              <h2 class="font-headline text-headline-md text-deep-forest">Contact Solar Suryaghar</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                Every enquiry is reviewed personally by our consultation team to prepare relevant guidance for your property.
+              </p>
+            </div>
+
+            <ul class="flex flex-col gap-4 font-body text-body-md text-on-surface">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+                <div>
+                  <span class="font-label text-label-md text-on-surface-variant block">Business Address</span>
+                  <span>Gazipur, Malia, Haripal, Hooghly – 712405, West Bengal, India.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0" aria-hidden="true">call</span>
+                <div>
+                  <span class="font-label text-label-md text-on-surface-variant block">Phone</span>
+                  <span>[Configurable Phone Placeholder: +91 XXXXX XXXXX]</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0" aria-hidden="true">mail</span>
+                <div>
+                  <span class="font-label text-label-md text-on-surface-variant block">Email</span>
+                  <span>[Configurable Email Placeholder: info@solarsuryaghar.example]</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-[22px] mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+                <div>
+                  <span class="font-label text-label-md text-on-surface-variant block">Contact Hours (Editable Placeholder)</span>
+                  <span>Monday – Saturday, 9:30 AM – 6:30 PM IST</span>
+                </div>
+              </li>
+            </ul>
+
+            <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I would like to schedule a rooftop site visit.&#39;)" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-deep-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+              <span>Chat on WhatsApp</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3 — WHAT HAPPENS NEXT? -->
+    <section class="py-14 bg-surface-container px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="font-headline text-display-md-mobile lg:text-display-md text-deep-forest">What Happens Next?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-col gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-headline text-title-md">1</span>
+            <h3 class="font-headline text-title-lg text-on-surface">We Receive Your Enquiry</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Your property, electricity bill, and preferred visit schedule are logged for review.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-col gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-headline text-title-md">2</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Our Team Contacts You</h3>
+            <p class="font-body text-body-md text-on-surface-variant">A solar advisor reaches out to clarify your electricity requirements and confirm details.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-col gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-headline text-title-md">3</span>
+            <h3 class="font-headline text-title-lg text-on-surface">We Arrange Your Site Visit</h3>
+            <p class="font-body text-body-md text-on-surface-variant">We schedule a rooftop inspection to prepare an accurate system plan and quotation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — CONTACT FAQs -->
+    <section class="py-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface text-center mb-8">
+          Consultation &amp; Site Visit FAQs
+        </h2>
+        <div class="flex flex-col gap-3">
+          <details class="group bg-surface-container-lowest border border-outline rounded-md" open>
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-title text-title-md text-on-surface hover:bg-surface-container/40 rounded-md">
+              <span>How soon will the team contact me?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-1 border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-variant">Our team reviews enquiries during working hours and contacts you promptly to confirm your preferred consultation slot.</p>
+            </div>
+          </details>
+
+          <details class="group bg-surface-container-lowest border border-outline rounded-md">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-title text-title-md text-on-surface hover:bg-surface-container/40 rounded-md">
+              <span>Is a site visit necessary?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-1 border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-variant">Yes, a site visit helps verify actual rooftop space, structural condition, shading from nearby trees or buildings, and electrical routing before finalising your quotation.</p>
+            </div>
+          </details>
+
+          <details class="group bg-surface-container-lowest border border-outline rounded-md">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-title text-title-md text-on-surface hover:bg-surface-container/40 rounded-md">
+              <span>Can I request a quotation before a site visit?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-1 border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-variant">Yes. You can generate an illustrative preliminary estimate right now using our <a href="../get-quote/GetQuote.html" class="text-primary font-semibold underline">AI Solar Quotation Generator</a>, and then confirm exact sizing during the site inspection.</p>
+            </div>
+          </details>
+
+          <details class="group bg-surface-container-lowest border border-outline rounded-md">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-title text-title-md text-on-surface hover:bg-surface-container/40 rounded-md">
+              <span>What information should I prepare?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-1 border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-variant">Having a recent monthly electricity bill (showing units consumed and sanctioned load) and approximate roof access details helps make the consultation even more productive.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 5 — GLOBAL FOOTER -->
+  <footer class="bg-deep-forest text-on-deep-forest pt-14 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-on-deep-forest/15">
+        <div class="flex flex-col gap-4">
+          <a href="../home/Home.html" class="flex items-center gap-2.5">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="8" fill="#147D45"></rect>
+              <circle cx="18" cy="13" r="5" fill="#F5C542"></circle>
+              <path d="M8 25L13 19H23L28 25H8Z" fill="#FFFFFF"></path>
+            </svg>
+            <span class="font-headline text-title-lg text-on-deep-forest">Solar Suryaghar</span>
+          </a>
+          <p class="font-body text-body-sm text-on-deep-forest/80 leading-relaxed">
+            Delivering trustworthy residential, commercial, and industrial rooftop solar solutions across Hooghly and West Bengal to power a cleaner, more sustainable energy future.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-solar-yellow">Quick Links</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-deep-forest/85">
+            <li><a href="../home/Home.html" class="hover:text-solar-yellow transition-colors">Home</a></li>
+            <li><a href="../home/Home.html#solutions" class="hover:text-solar-yellow transition-colors">Solar Solutions</a></li>
+            <li><a href="../home/Home.html#about" class="hover:text-solar-yellow transition-colors">About</a></li>
+            <li><a href="../contact/Contact.html" class="hover:text-solar-yellow transition-colors">Contact</a></li>
+            <li><a href="../get-quote/GetQuote.html" class="hover:text-solar-yellow transition-colors">Get a Quote</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-solar-yellow">Our Solutions</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-deep-forest/85">
+            <li><a href="../get-quote/GetQuote.html?type=residential" class="hover:text-solar-yellow transition-colors">Residential Solar</a></li>
+            <li><a href="../get-quote/GetQuote.html?type=commercial" class="hover:text-solar-yellow transition-colors">Commercial Solar</a></li>
+            <li><a href="../get-quote/GetQuote.html?type=industrial" class="hover:text-solar-yellow transition-colors">Industrial Solar</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-solar-yellow">Contact Information</h3>
+          <ul class="flex flex-col gap-2.5 font-body text-body-sm text-on-deep-forest/85">
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px] mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+              <span>Gazipur, Malia, Haripal, Hooghly – 712405, West Bengal, India.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px] shrink-0" aria-hidden="true">call</span>
+              <span>[Editable Phone Placeholder]</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-solar-yellow text-[18px] shrink-0" aria-hidden="true">mail</span>
+              <span>[Editable Email Placeholder]</span>
+            </li>
+            <li>
+              <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I would like to connect on WhatsApp.&#39;)" class="inline-flex items-center gap-2 text-solar-yellow hover:underline font-medium">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span>WhatsApp (Configurable Link)</span>
+              </button>
+            </li>
+          </ul>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#facebook-placeholder" onclick="event.preventDefault(); openInfoModal(&#39;Social Link Placeholder&#39;, &#39;Facebook profile URL will be linked here when published.&#39;);" aria-label="Facebook (Placeholder)" class="px-2.5 py-1 rounded bg-on-deep-forest/10 hover:bg-on-deep-forest/20 font-label text-label-md">Facebook</a>
+            <a href="#instagram-placeholder" onclick="event.preventDefault(); openInfoModal(&#39;Social Link Placeholder&#39;, &#39;Instagram profile URL will be linked here when published.&#39;);" aria-label="Instagram (Placeholder)" class="px-2.5 py-1 rounded bg-on-deep-forest/10 hover:bg-on-deep-forest/20 font-label text-label-md">Instagram</a>
+            <a href="#linkedin-placeholder" onclick="event.preventDefault(); openInfoModal(&#39;Social Link Placeholder&#39;, &#39;LinkedIn profile URL will be linked here when published.&#39;);" aria-label="LinkedIn (Placeholder)" class="px-2.5 py-1 rounded bg-on-deep-forest/10 hover:bg-on-deep-forest/20 font-label text-label-md">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-deep-forest/75">
+        <p>© 2026 Solar Suryaghar. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <button type="button" onclick="openInfoModal(&#39;Privacy Policy (Placeholder)&#39;, &#39;Solar Suryaghar Privacy Policy content will be placed here prior to production launch.&#39;)" class="hover:text-solar-yellow transition-colors">Privacy Policy</button>
+          <button type="button" onclick="openInfoModal(&#39;Terms &amp; Conditions (Placeholder)&#39;, &#39;Solar Suryaghar Terms and Conditions content will be placed here prior to production launch.&#39;)" class="hover:text-solar-yellow transition-colors">Terms and Conditions</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" onclick="openWhatsAppModal(&#39;Hello Solar Suryaghar, I would like to book a site visit.&#39;)" aria-label="Chat with Solar Suryaghar on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3 rounded-full bg-primary text-on-primary shadow-lg border border-on-primary/20 hover:bg-deep-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-yellow transition-colors duration-state-change">
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.281.734-.172.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"></path>
+    </svg>
+    <span class="hidden sm:inline font-label text-label-lg">Chat with us</span>
+  </button>
+
+  <!-- WhatsApp Conversation Mockup Modal -->
+  <div id="whatsapp-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-deep-forest/60">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline rounded-lg shadow-xl overflow-hidden">
+      <div class="bg-deep-forest text-on-deep-forest px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center font-headline text-title-md">SS</div>
+          <div>
+            <h3 id="wa-modal-title" class="font-title text-title-md">Solar Suryaghar</h3>
+            <p class="font-body text-body-sm text-on-deep-forest/80">Hooghly, West Bengal • Prototype Mockup</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeWhatsAppModal()" aria-label="Close WhatsApp mockup" class="w-8 h-8 rounded-full hover:bg-on-deep-forest/15 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 bg-surface flex flex-col gap-3 max-h-80 overflow-y-auto">
+        <div class="self-start max-w-[85%] bg-surface-container-lowest border border-outline rounded-md p-3 shadow-sm">
+          <p class="font-body text-body-sm text-on-surface">Namaste! Welcome to Solar Suryaghar. How can we assist you with your rooftop solar site visit?</p>
+          <span class="block text-right font-label text-label-sm text-on-surface-variant mt-1">Solar Team</span>
+        </div>
+        <div class="self-end max-w-[85%] bg-primary-container border border-primary/20 rounded-md p-3">
+          <p id="wa-draft-msg" class="font-body text-body-sm text-on-primary-container">Hello Solar Suryaghar, I would like to book a site visit.</p>
+          <span class="block text-right font-label text-label-sm text-on-surface-variant mt-1">Draft Message</span>
+        </div>
+      </div>
+      <div class="p-4 bg-surface-container-lowest border-t border-outline flex flex-col gap-3">
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Prototype preview: No live WhatsApp API is connected. In production, this opens your configured WhatsApp Business link.
+        </p>
+        <div class="flex items-center justify-end gap-3">
+          <button type="button" onclick="closeWhatsAppModal()" class="px-4 py-2 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-deep-forest/60">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline rounded-lg shadow-xl p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="info-modal-title" class="font-headline text-title-lg text-on-surface">Notice</h3>
+        <button type="button" onclick="closeInfoModal()" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="info-modal-body" class="font-body text-body-md text-on-surface-variant"></p>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeInfoModal()" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-deep-forest">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileNavDrawer.hidden;
+      mobileNavDrawer.hidden = !isHidden;
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    // Set min date for site visit date picker to today
+    const dateInput = document.getElementById('c-date');
+    const todayIso = new Date().toISOString().split('T')[0];
+    dateInput.min = todayIso;
+
+    // Prefill from URL query params (when arriving from /get-quote)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('name')) document.getElementById('c-name').value = params.get('name');
+    if (params.get('mobile')) document.getElementById('c-mobile').value = params.get('mobile');
+    if (params.get('email')) document.getElementById('c-email').value = params.get('email');
+    if (params.get('address')) document.getElementById('c-address').value = params.get('address');
+    if (params.get('pincode')) document.getElementById('c-pincode').value = params.get('pincode');
+    if (params.get('district')) document.getElementById('c-district').value = params.get('district');
+    if (params.get('bill')) document.getElementById('c-bill').value = params.get('bill');
+    if (params.get('area')) document.getElementById('c-area').value = params.get('area');
+    if (params.get('type') === 'commercial' || params.get('type') === 'industrial') {
+      document.getElementById('c-cust-type').value = 'Commercial';
+    }
+
+    // Form Validation & Submission
+    const form = document.getElementById('contact-enquiry-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errBanner = document.getElementById('c-error-banner');
+      errBanner.hidden = true;
+      let valid = true;
+
+      const setErr = (id, msg) => {
+        const el = document.getElementById(id);
+        if (msg) { el.textContent = msg; el.hidden = false; valid = false; }
+        else { el.hidden = true; }
+      };
+
+      setErr('c-name-err', document.getElementById('c-name').value.trim().length >= 2 ? '' : 'Please enter your full name.');
+      setErr('c-mobile-err', /^[6-9]\d{9}$/.test(document.getElementById('c-mobile').value.trim()) ? '' : 'Enter a valid 10-digit Indian mobile number.');
+      setErr('c-email-err', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('c-email').value.trim()) ? '' : 'Enter a valid email address.');
+      setErr('c-pincode-err', /^\d{6}$/.test(document.getElementById('c-pincode').value.trim()) ? '' : 'Enter a valid 6-digit pincode.');
+      setErr('c-address-err', document.getElementById('c-address').value.trim().length >= 4 ? '' : 'Please enter your property address.');
+      setErr('c-district-err', document.getElementById('c-district').value.trim().length >= 2 ? '' : 'Please enter your city or district.');
+      setErr('c-state-err', document.getElementById('c-state').value.trim().length >= 2 ? '' : 'Please enter your state.');
+      setErr('c-bill-err', Number(document.getElementById('c-bill').value) >= 500 ? '' : 'Enter average monthly bill (min ₹500).');
+      setErr('c-date-err', dateInput.value && dateInput.value >= todayIso ? '' : 'Please select a valid upcoming date.');
+      setErr('c-consent-err', document.getElementById('c-consent').checked ? '' : 'Please confirm consent so our team can contact you.');
+
+      if (!valid) {
+        errBanner.hidden = false;
+        return;
+      }
+
+      const btn = document.getElementById('c-submit-btn');
+      const btnText = document.getElementById('c-btn-text');
+      btn.disabled = true;
+      btnText.textContent = 'Submitting...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btnText.textContent = 'Submit Enquiry & Book Consultation';
+        document.getElementById('contact-form-container').hidden = true;
+        document.getElementById('contact-success-panel').hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 650);
+    });
+
+    function openWhatsAppModal(msg) {
+      if (msg) document.getElementById('wa-draft-msg').textContent = msg;
+      document.getElementById('whatsapp-modal').hidden = false;
+    }
+    function closeWhatsAppModal() {
+      document.getElementById('whatsapp-modal').hidden = true;
+    }
+    function openInfoModal(title, body) {
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').textContent = body;
+      document.getElementById('info-modal').hidden = false;
+    }
+    function closeInfoModal() {
+      document.getElementById('info-modal').hidden = true;
+    }
+  </script>
+
+
+</body></html>

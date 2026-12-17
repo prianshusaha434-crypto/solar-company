@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+**/node_modules
+frontend/dist
+**/__pycache__
+*.py[cod]
+*.log
+npm-debug.log*
